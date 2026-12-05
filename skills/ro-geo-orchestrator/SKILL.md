@@ -30,6 +30,8 @@ selected skill before working on its stage. If not, open its `SKILL.md`.
 
 ## Romanian invariants (every stage)
 
+Why, how to check and failure signatures: [references/invariants.md](references/invariants.md).
+
 1. **Deliverable CRS = Stereo 70 (EPSG:3844) + Black Sea 1975 (MN75)** unless
    the client says otherwise in writing.
 2. **Survey-grade transformation = ROMGEO** with the grid version recorded.
@@ -63,7 +65,7 @@ Open questions: <scope items for the human>
 ```
 
 Every stage ends with a check that someone can run. A stage without a check
-isn't a stage.
+isn't a stage. Filled-in examples: [references/worked-pipelines.md](references/worked-pipelines.md).
 
 ## Common requests → route
 
@@ -82,3 +84,7 @@ isn't a stage.
 - **Stop** for decisions that belong to the authorized person (boundary
   interpretation, legal conflicts, acceptance), and when an invariant can't
   be satisfied.
+- **References:** [invariant details and checks](references/invariants.md) ·
+  [worked pipelines](references/worked-pipelines.md) ·
+  [register and provenance templates](references/templates.md) ·
+  [authoritative sources](references/authoritative-sources.md)
