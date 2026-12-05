@@ -19,6 +19,8 @@ GitHub Copilot and others.
 
 ## Explainer
 
+**Live page:** [https://lefterpatrickandrei-sketch.github.io/romania-geodesy-skills/](https://lefterpatrickandrei-sketch.github.io/romania-geodesy-skills/) (interactive wrong/correct paths, glossary, video).
+
 A 4-stage explanation of the repository: [text](docs/explainer/explainer.md) (Simplified Technical English), [diagram](docs/explainer/diagram.svg), [interactive page](docs/explainer/explainer.html) and a [54-second video](docs/explainer/video/explainer.mp4).
 
 ![Wrong path vs correct path](docs/explainer/diagram.svg)

@@ -1,0 +1,35 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:06.161
+In Romania, an AI agent can make a plan that looks correct, but
+has the wrong coordinates.
+
+2
+00:00:06.861 --> 00:00:14.720
+Error one: the default transformation. It is 0.09 to 0.79 metres
+from the official ROMGEO result.
+
+3
+00:00:15.420 --> 00:00:23.935
+Error two: the height. GNSS heights are 32.4 to 43.1 metres
+above Black Sea 1975 heights.
+
+4
+00:00:24.635 --> 00:00:31.633
+Error three: the axes. In Stereo 70, X points north. In GIS
+files, x points east.
+
+5
+00:00:32.333 --> 00:00:41.643
+The skills give the agent the correct path: ETRF2000, then
+ROMGEO grid 25.09, then Stereo 70 and Black Sea heights.
+
+6
+00:00:42.343 --> 00:00:48.365
+Then the agent checks the axis order. The two-way error is
+approximately 0.13 millimetres.
+
+7
+00:00:49.065 --> 00:00:52.805
+Romania Geodesy Skills. Open source, on GitHub.
