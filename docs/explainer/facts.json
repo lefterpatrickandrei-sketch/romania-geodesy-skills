@@ -1,0 +1,134 @@
+{
+  "checked": "2026-12-05",
+  "facts": {
+    "F1": {
+      "text": "Stereo 70 = EPSG:3844, oblique stereographic, 46N 25E, k0 0.99975, FE=FN=500000",
+      "check": "auto"
+    },
+    "F2": {
+      "text": "EPSG:3844 axis order X north, Y east",
+      "check": "auto"
+    },
+    "F3": {
+      "text": "ROMGEO replaced TransDatRO in May 2025",
+      "check": "manual",
+      "source": "https://rompos.ro/index.php/download"
+    },
+    "F4": {
+      "text": "ROMGEO grid 25.09, released 2025-10-20",
+      "check": "auto+manual",
+      "values": {
+        "grid": "25.09"
+      },
+      "source": "https://github.com/cartografie-ro/romgeo-grid"
+    },
+    "F5": {
+      "text": "PROJ default vs ROMGEO 0.09-0.79 m at 7 points",
+      "check": "auto",
+      "values": {
+        "min_m": 0.09,
+        "max_m": 0.79,
+        "n": 7
+      }
+    },
+    "F6": {
+      "text": "height anomaly 32.4 m (Iasi) to 43.1 m (Timisoara)",
+      "check": "auto",
+      "values": {
+        "min_m": 32.4,
+        "max_m": 43.1
+      }
+    },
+    "F7": {
+      "text": "roundtrip error ~0.13 mm (max of 5 points)",
+      "check": "auto",
+      "values": {
+        "max_mm": 0.13
+      }
+    },
+    "F8": {
+      "text": "ITRF2020->ETRF2000 Bucuresti 2026.9 ~1.06 m",
+      "check": "auto",
+      "values": {
+        "m": 1.06
+      }
+    },
+    "F9": {
+      "text": "EPSG:15994 7 parameters, accuracy 3 m",
+      "check": "auto",
+      "values": {
+        "params": 7,
+        "acc_m": 3
+      }
+    },
+    "F10": {
+      "text": "rtk.rompos.ro ports 2101/2105",
+      "check": "manual",
+      "source": "https://rompos.ro/en/services/real-time-products/"
+    },
+    "F11": {
+      "text": "Order 600/2023 replaced 700/2014 on 14 Feb 2023",
+      "check": "manual",
+      "source": "https://blissimobiliare.ro/en/blog/561/real-estate-new-land-book-regulation-14-february-2023"
+    },
+    "F12": {
+      "text": "a real CGXML export had X = easting",
+      "check": "manual",
+      "source": "local private file, not in repository"
+    },
+    "F13": {
+      "text": "5 skills, 10 tests",
+      "check": "auto",
+      "values": {
+        "skills": 5,
+        "tests": 10
+      }
+    },
+    "F14": {
+      "text": "licence Apache-2.0",
+      "check": "auto"
+    },
+    "F15": {
+      "text": "ANCPI geoportal offline 14 Jul 2026 to at least mid-Nov 2026",
+      "check": "manual",
+      "source": "https://everifica.ro/verificare-intabulare-cadastru/"
+    }
+  },
+  "allowed_numbers": [
+    "0.09",
+    "0.79",
+    "32.4",
+    "43.1",
+    "1.06",
+    "0.13",
+    "25.09",
+    "7",
+    "3",
+    "5",
+    "10",
+    "1",
+    "2",
+    "6",
+    "46",
+    "25",
+    "0.99975",
+    "500 000",
+    "3844",
+    "15994",
+    "2026.9",
+    "2101",
+    "2105",
+    "600/2023",
+    "700/2014",
+    "1975",
+    "2000",
+    "2025",
+    "2026",
+    "2020",
+    "89",
+    "80",
+    "70",
+    "30",
+    "60"
+  ]
+}

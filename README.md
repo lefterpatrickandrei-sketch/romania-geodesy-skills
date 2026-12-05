@@ -17,6 +17,12 @@ GitHub Copilot and others.
 > official grid, that GNSS heights are **32–43 m** above Black Sea 1975 heights,
 > and that a CGXML file can store **X as Easting**.
 
+## Explainer
+
+A 4-stage explanation of the repository: [text](docs/explainer/explainer.md) (Simplified Technical English), [diagram](docs/explainer/diagram.svg), [interactive page](docs/explainer/explainer.html) and a [54-second video](docs/explainer/video/explainer.mp4).
+
+![Wrong path vs correct path](docs/explainer/diagram.svg)
+
 ## Skills
 
 | Skill | Scope | Ships with |
@@ -34,7 +40,7 @@ provide the GIS methodology, these add the national rules.
 
 | Check | Result |
 |---|---|
-| ETRS89 → Stereo 70 → ETRS89 roundtrip | ≤ 0.13 mm |
+| ETRS89 → Stereo 70 → ETRS89 roundtrip | ≈ 0.13 mm (max, 5 points) |
 | PROJ default (EPSG:15994) vs ROMGEO, 7 places | 0.09 – 0.79 m horizontal |
 | Height anomaly ζ = h − H_MN75 across Romania | 32.4 m (Iași) – 43.1 m (Timișoara) |
 | ITRF2020 → ETRF2000, București, epoch 2026.9 | ≈ 1.06 m |

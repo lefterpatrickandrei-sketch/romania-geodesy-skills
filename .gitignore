@@ -7,3 +7,7 @@
 __pycache__/
 .pytest_cache/
 .venv/
+# explainer render cache (regenerable)
+docs/explainer/video/media/
+docs/explainer/video/narration/
+docs/explainer/video/narration_full.wav

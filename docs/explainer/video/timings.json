@@ -1,0 +1,47 @@
+{
+  "segments": [
+    {
+      "id": "s1",
+      "start": 0.8,
+      "end": 6.161,
+      "text": "In Romania, an AI agent can make a plan that looks correct, but has the wrong coordinates."
+    },
+    {
+      "id": "s2",
+      "start": 6.861,
+      "end": 14.72,
+      "text": "Error one: the default transformation. It is 0.09 to 0.79 metres from the official ROMGEO result."
+    },
+    {
+      "id": "s3",
+      "start": 15.42,
+      "end": 23.935,
+      "text": "Error two: the height. GNSS heights are 32.4 to 43.1 metres above Black Sea 1975 heights."
+    },
+    {
+      "id": "s4",
+      "start": 24.635,
+      "end": 31.633,
+      "text": "Error three: the axes. In Stereo 70, X points north. In GIS files, x points east."
+    },
+    {
+      "id": "s5",
+      "start": 32.333,
+      "end": 41.643,
+      "text": "The skills give the agent the correct path: ETRF2000, then ROMGEO grid 25.09, then Stereo 70 and Black Sea heights."
+    },
+    {
+      "id": "s6",
+      "start": 42.343,
+      "end": 48.365,
+      "text": "Then the agent checks the axis order. The two-way error is approximately 0.13 millimetres."
+    },
+    {
+      "id": "s7",
+      "start": 49.065,
+      "end": 52.805,
+      "text": "Romania Geodesy Skills. Open source, on GitHub."
+    }
+  ],
+  "total": 54.005
+}

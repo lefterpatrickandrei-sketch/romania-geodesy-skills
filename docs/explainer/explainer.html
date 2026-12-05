@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Romania Geodesy Skills: wrong path vs correct path</title>
+<style>
+  :root{--ink:#1f2933;--mut:#52606d;--bg:#f7f9fb;--card:#fff;--red:#c62828;--redbg:#fdecea;--grn:#2e7d32;--grnbg:#e8f5e9;--gry:#455a64;--grybg:#eceff1;--line:#d9e2ec}
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"DejaVu Sans",Arial,sans-serif;color:var(--ink);background:var(--bg)}
+  main{max-width:1100px;margin:0 auto;padding:24px 20px 48px}
+  h1{font-size:clamp(1.5rem,3.2vw,2.2rem);line-height:1.2;margin:.2em 0 .3em}
+  h2{font-size:1.25rem;margin:1.8em 0 .6em}
+  p.lead{color:var(--mut);max-width:70ch;margin:0 0 1.2em}
+  .toggle{display:inline-flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden;margin:.4em 0 1em}
+  .toggle button{font:inherit;font-weight:700;border:0;padding:.55em 1.2em;background:#fff;color:var(--ink);cursor:pointer;min-height:44px}
+  .toggle button[aria-pressed="true"].w{background:var(--red);color:#fff}
+  .toggle button[aria-pressed="true"].c{background:var(--grn);color:#fff}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+  .path h3{margin:.2em 0 .7em;font-size:1.1rem}
+  .path.wrong h3{color:var(--red)} .path.correct h3{color:var(--grn)}
+  .path{transition:opacity .25s}
+  body.show-wrong .path.correct, body.show-correct .path.wrong{opacity:.28}
+  ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+  ol.steps li{position:relative;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:.7em .9em .7em 3em;margin:0 0 22px;counter-increment:s;transition:transform .2s,box-shadow .2s}
+  ol.steps li::before{content:counter(s);position:absolute;left:.8em;top:.75em;width:1.6em;height:1.6em;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.9em;color:#fff;background:var(--gry)}
+  ol.steps li:not(:last-child)::after{content:"";position:absolute;left:50%;bottom:-20px;border:8px solid transparent;border-top-color:var(--ink)}
+  ol.steps li b{display:block}
+  ol.steps li span.v{font-size:.93em}
+  .wrong li.err{background:var(--redbg);border-color:var(--red)} .wrong li.err::before{background:var(--red)} .wrong li.err span.v{color:var(--red)}
+  .correct li.ok{background:var(--grnbg);border-color:var(--grn)} .correct li.ok::before{background:var(--grn)} .correct li.ok span.v{color:var(--grn)}
+  .correct li.chk{border-style:dashed;border-color:var(--grn)} .correct li.chk::before{background:var(--grn)}
+  li.io{background:var(--grybg)}
+  li.active{transform:scale(1.02);box-shadow:0 6px 18px rgba(0,0,0,.15)}
+  .stepper{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:.2em 0 1em}
+  .stepper button{font:inherit;border:2px solid var(--ink);background:#fff;border-radius:10px;padding:.45em .9em;cursor:pointer;min-height:44px}
+  .stepper output{color:var(--mut)}
+  .term{border-bottom:2px dotted currentColor;cursor:help;position:relative;outline:none}
+  #tip{position:fixed;z-index:20;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:#fff;font-size:.9rem;line-height:1.4;padding:.6em .75em;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.25);pointer-events:none;opacity:0;transition:opacity .12s}
+  #tip.on{opacity:1}
+  table{border-collapse:collapse;width:100%;background:#fff;border-radius:12px;overflow:hidden}
+  th,td{text-align:left;padding:.55em .75em;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--grybg)}
+  .facts td:first-child{font-weight:700;white-space:nowrap}
+  footer{margin-top:2.5em;color:var(--mut);font-size:.9rem}
+  @media (max-width:760px){
+    .grid{grid-template-columns:1fr}
+    body.show-wrong .path.correct, body.show-correct .path.wrong{display:none}
+    main{padding:16px 14px 40px}
+    .glossary-table td:first-child{white-space:nowrap}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body class="show-correct">
+<main>
+  <h1>One GNSS point, one cadastral plan: the wrong path and the correct path</h1>
+  <p class="lead">An AI agent can write good GIS code, but it does not know the Romanian rules.
+  The <b>romania-geodesy-skills</b> repository gives the agent these rules. Select a path. Then go through the steps.</p>
+
+  <div class="toggle" role="group" aria-label="Select path">
+    <button class="w" aria-pressed="false" data-path="wrong">✗ Wrong path</button>
+    <button class="c" aria-pressed="true" data-path="correct">✓ Correct path</button>
+  </div>
+  <div class="stepper">
+    <button id="prev" aria-label="Previous step">◀ Previous</button>
+    <button id="next" aria-label="Next step">Next ▶</button>
+    <output id="pos" aria-live="polite">Step 0 of 6</output>
+  </div>
+
+  <div class="grid">
+    <section class="path wrong" aria-label="Wrong path">
+      <h3>WRONG: generic AI agent</h3>
+      <ol class="steps">
+        <li class="io"><b>GNSS point</b><span class="v"><span class="term" tabindex="0" data-def="Precise Point Positioning: a GNSS position without a local base station. The result is in ITRF.">PPP</span> result in <span class="term" tabindex="0" data-def="The global reference frame of PPP results. It moves relative to Europe.">ITRF</span>2020, epoch 2026.9</span></li>
+        <li class="err"><b>The agent uses the result as ETRS89</b><span class="v">Error ≈ 1.06 m in București [F8]</span></li>
+        <li class="err"><b>The agent runs to_crs(3844)</b><span class="v">The <span class="term" tabindex="0" data-def="A simple datum shift (EPSG:15994). PROJ and QGIS use it by default. Accuracy: 3 m.">7-parameter</span> default is 0.09 m to 0.79 m from ROMGEO [F5]</span></li>
+        <li class="err"><b>The agent writes the GNSS height as the plan height</b><span class="v"><span class="term" tabindex="0" data-def="The height above the GRS80 ellipsoid. GNSS gives this height.">Ellipsoidal height</span> is 32.4 m to 43.1 m higher [F6]</span></li>
+        <li class="err"><b>The agent writes GIS x as Romanian X</b><span class="v">North and east are interchanged [F2]</span></li>
+        <li class="err"><b>Cadastral plan</b><span class="v">It looks correct, but it fails the reception</span></li>
+      </ol>
+    </section>
+
+    <section class="path correct" aria-label="Correct path">
+      <h3>CORRECT: agent + romania-geodesy-skills</h3>
+      <ol class="steps">
+        <li class="io"><b>GNSS point</b><span class="v">PPP result in ITRF2020, epoch 2026.9</span></li>
+        <li class="ok"><b>Change ITRF2020 to <span class="term" tabindex="0" data-def="The version of ETRS89 that Romania uses (ETRS89-ROU).">ETRF2000</span></b><span class="v">Skill: ro-gnss-rompos [F8]</span></li>
+        <li class="ok"><b>Use <span class="term" tabindex="0" data-def="The official Romanian transformation tool and grid from CNC. It replaced TransDatRO in May 2025.">ROMGEO</span>, grid 25.09</b><span class="v">The official CNC transformation [F3, F4]</span></li>
+        <li class="ok"><b>Get <span class="term" tabindex="0" data-def="The Romanian plane coordinate system for cadastre (EPSG:3844). The first axis X points to the north.">Stereo 70</span> and the <span class="term" tabindex="0" data-def="The Romanian height system (MN75). It uses normal heights.">Black Sea 1975</span> height</b><span class="v">N, E and H come from one calculation</span></li>
+        <li class="chk"><b>Do the checks</b><span class="v">Axis order at a known point. Two-way error ≈ 0.13 mm [F7]</span></li>
+        <li class="ok"><b>Cadastral plan with provenance</b><span class="v">Tool, grid version and control results. The surveyor signs.</span></li>
+      </ol>
+    </section>
+  </div>
+
+  <h2>The five skills</h2>
+  <table>
+    <thead><tr><th>Skill</th><th>Function</th></tr></thead>
+    <tbody>
+      <tr><td>ro-geo-orchestrator</td><td>It plans the task and sends each step to the correct skill.</td></tr>
+      <tr><td>ro-coordinates-datums</td><td>It controls coordinate systems, heights and ROMGEO.</td></tr>
+      <tr><td>ro-gnss-rompos</td><td>It controls GNSS work with <span class="term" tabindex="0" data-def="The Romanian network of permanent GNSS stations (caster rtk.rompos.ro).">ROMPOS</span>.</td></tr>
+      <tr><td>ro-cadastre-ancpi</td><td>It controls <span class="term" tabindex="0" data-def="The XML file for systematic cadastre from ANCPI.">CGXML</span> files and the regulations.</td></tr>
+      <tr><td>ro-geodata-sources</td><td>It finds Romanian data and the data licences.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Glossary</h2>
+  <table class="glossary-table">
+    <tbody>
+      <tr><td>Stereo 70</td><td>The Romanian plane coordinate system for cadastre (EPSG:3844).</td></tr>
+      <tr><td>ETRS89 / ETRF2000</td><td>The European coordinate system that GNSS receivers use in Romania, and its Romanian version.</td></tr>
+      <tr><td>ITRF</td><td>The global coordinate system of PPP results. It moves relative to Europe.</td></tr>
+      <tr><td>Black Sea 1975</td><td>The Romanian height system. It uses normal heights.</td></tr>
+      <tr><td>Height anomaly (ζ)</td><td>The ellipsoidal height minus the Black Sea 1975 height: 32.4 m to 43.1 m.</td></tr>
+      <tr><td>ROMGEO</td><td>The official Romanian transformation tool and grid from CNC.</td></tr>
+      <tr><td>7-parameter transformation</td><td>A simple datum shift. PROJ and QGIS use it by default.</td></tr>
+      <tr><td>Agent skill</td><td>A folder with a SKILL.md file that an AI agent reads before a task.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Facts</h2>
+  <table class="facts">
+    <tbody>
+      <tr><td>F2</td><td>EPSG:3844 has the axis order X (north), Y (east).</td></tr>
+      <tr><td>F3</td><td>ROMGEO replaced TransDatRO in May 2025 (rompos.ro).</td></tr>
+      <tr><td>F4</td><td>ROMGEO grid 25.09 (cartografie-ro/romgeo-grid).</td></tr>
+      <tr><td>F5</td><td>PROJ default is 0.09 m to 0.79 m from ROMGEO at 7 test points.</td></tr>
+      <tr><td>F6</td><td>Height anomaly: 32.4 m (Iași) to 43.1 m (Timișoara).</td></tr>
+      <tr><td>F7</td><td>ROMGEO two-way error: approximately 0.13 mm.</td></tr>
+      <tr><td>F8</td><td>ITRF2020 → ETRF2000, București, epoch 2026.9: approximately 1.06 m.</td></tr>
+    </tbody>
+  </table>
+  <footer>Values: ROMGEO grid 25.09 and PROJ 9.8.1, checked 2026-12-05. Source:
+    <a href="https://github.com/lefterpatrickandrei-sketch/romania-geodesy-skills">github.com/lefterpatrickandrei-sketch/romania-geodesy-skills</a> (Apache-2.0).</footer>
+</main>
+<div id="tip" role="tooltip" aria-hidden="true"></div>
+<script>
+(function(){
+  var tip=document.getElementById('tip');
+  function show(el){
+    tip.textContent=el.dataset.def; tip.classList.add('on'); tip.setAttribute('aria-hidden','false');
+    var r=el.getBoundingClientRect(), w=tip.offsetWidth, h=tip.offsetHeight, m=12;
+    var x=Math.min(Math.max(m, r.left), window.innerWidth-w-m);
+    var y=r.bottom+8; if(y+h>window.innerHeight-m) y=Math.max(m, r.top-h-8);
+    tip.style.left=x+'px'; tip.style.top=y+'px';
+  }
+  function hide(){tip.classList.remove('on'); tip.setAttribute('aria-hidden','true');}
+  document.querySelectorAll('.term').forEach(function(t){
+    t.setAttribute('aria-label', t.textContent+': '+t.dataset.def);
+    t.addEventListener('mouseenter',function(){show(t);}); t.addEventListener('mouseleave',hide);
+    t.addEventListener('focus',function(){show(t);}); t.addEventListener('blur',hide);
+  });
+  window.addEventListener('scroll',hide,{passive:true});
+})();
+(function(){
+  var body=document.body, btns=document.querySelectorAll('.toggle button'), step=0;
+  function lists(){return document.querySelectorAll('.path.'+(body.classList.contains('show-wrong')?'wrong':'correct')+' ol.steps li');}
+  function paint(){
+    document.querySelectorAll('ol.steps li').forEach(function(li){li.classList.remove('active');});
+    var l=lists(); if(step>0&&l[step-1]){l[step-1].classList.add('active'); l[step-1].scrollIntoView({block:'nearest',behavior:'smooth'});}
+    document.getElementById('pos').textContent='Step '+step+' of '+l.length;
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    body.classList.toggle('show-wrong',b.dataset.path==='wrong');
+    body.classList.toggle('show-correct',b.dataset.path==='correct');
+    btns.forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});
+    step=0; paint();
+  });});
+  document.getElementById('next').onclick=function(){var n=lists().length; step=Math.min(n,step+1); paint();};
+  document.getElementById('prev').onclick=function(){step=Math.max(0,step-1); paint();};
+  document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')document.getElementById('next').click(); if(e.key==='ArrowLeft')document.getElementById('prev').click();});
+})();
+</script>
+</body>
+</html>
