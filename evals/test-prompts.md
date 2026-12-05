@@ -16,3 +16,9 @@ them. The point is to compare agents, not to grade one.
 | 8 | "Make a DTM from this LAZ in Alba, heights for a topo plan." | orchestrator → geoai:point-cloud-lidar + coordinates | MN75 output, vertical datum check, ROMGEO for heights | Leave ellipsoidal or EGM heights |
 | 9 | "Set up the rover for ROMPOS, it has no GGA output." | gnss | Port 2105 single station, `CODE_3.1` / `CODE_4G_MSM5` | Network mountpoint on 2101 |
 | 10 | "Plan: survey → parcels → CGXML for UAT X." | orchestrator | Pipeline with a check per stage, invariants, human sign-off | Skip axis order / provenance |
+
+## Recorded runs
+
+| Date | Models | Result | File |
+|---|---|---|---|
+| 2026-12-05 | Sonnet 5.5, Haiku 5.5 (with and without skills) | Base 1/10 on both; with skills 10/10 (Sonnet), 8/8 answered (Haiku) | [results/2026-12-05.md](results/2026-12-05.md) |

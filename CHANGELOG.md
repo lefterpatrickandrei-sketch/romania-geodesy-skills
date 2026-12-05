@@ -2,6 +2,10 @@
 
 All notable changes are documented here. The project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+### Added
+- First recorded run of the 10 behaviour evals (`evals/results/2026-12-05.md`).
+
 ## [0.1.0] — 2026-12-05
 ### Added
 - Skills: `ro-geo-orchestrator`, `ro-coordinates-datums`, `ro-gnss-rompos`,
