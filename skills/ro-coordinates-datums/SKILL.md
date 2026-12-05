@@ -75,8 +75,9 @@ python scripts/ro_transform.py --grid ... --selftest      # regression + roundtr
 ```
 
 - Inputs must be ETRS89 (ETRF2000 realization as used by ROMPOS). PPP/IGS
-  results are ITRF at the observation epoch → convert to ETRF2000 first
-  (ro-gnss-rompos owns this). The difference is decimetres.
+  results are ITRF at the observation epoch → convert to ETRF2000 first with
+  ro-gnss-rompos `scripts/ppp_to_etrf2000.py` (its `--st70` option chains into
+  `ro_transform.py`). The difference is ≈ 1 m in 2026, not decimetres.
 - Output columns: `N_X`, `E_Y`, `H_MN75`, plus a header comment with the grid
   version. Keep the ellipsoidal height column too.
 - The reverse direction (`--to etrs`) uses the grid's own inverse parameters.

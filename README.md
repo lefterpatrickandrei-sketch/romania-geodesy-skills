@@ -31,7 +31,7 @@ A 4-stage explanation of the repository: [text](docs/explainer/explainer.md) (Si
 |---|---|---|
 | [`ro-geo-orchestrator`](skills/ro-geo-orchestrator/SKILL.md) | Plans multi-stage Romanian jobs, routes stages, enforces 10 national invariants | Pipeline template |
 | [`ro-coordinates-datums`](skills/ro-coordinates-datums/SKILL.md) | Stereo 70 (EPSG:3844), ETRS89-ROU [ETRF2000], MN75 (EPSG:5781), ROMGEO vs TransDatRO vs 7-parameter, axis order | `ro_transform.py` (ROMGEO wrapper, self-test, axis locator) |
-| [`ro-gnss-rompos`](skills/ro-gnss-rompos/SKILL.md) | ROMPOS NTRIP mountpoints and ports, field QA, PPP/ITRF → ETRF2000 | Reporting template |
+| [`ro-gnss-rompos`](skills/ro-gnss-rompos/SKILL.md) | ROMPOS NTRIP mountpoints and ports, field QA, PPP/ITRF → ETRF2000 | `ppp_to_etrf2000.py` (ITRF/IGS at epoch → ETRF2000, optional chain to Stereo 70), reporting template |
 | [`ro-cadastre-ancpi`](skills/ro-cadastre-ancpi/SKILL.md) | .cgxml / .cpxml / .cp, e-Terra, Ord. 600/2023, ODG 1/2020, GDPR-safe QA | `cgxml_inspect.py` (privacy-safe inspector) |
 | [`ro-geodata-sources`](skills/ro-geodata-sources/SKILL.md) | ANCPI/INSPIRE, LAKI LiDAR, APIA LPIS, SIRUTA, Copernicus; licences; service status | Data-register rules |
 
