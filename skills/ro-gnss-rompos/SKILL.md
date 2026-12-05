@@ -75,18 +75,23 @@ differ from the office tool**.
    coordinates **in ETRS89 (ETRF2000) from app.rompos.ro**. Results are ETRS89.
 2. **PPP** (PRIDE PPP-AR, CSRS-PPP, other IGS-based tools): results are in
    **ITRF/IGS20 at the observation epoch**. Convert to ETRF2000 *before* any
-   Romanian transformation:
-   ```python
-   from pyproj import Transformer
-   t = Transformer.from_crs("EPSG:9989", "EPSG:7931", always_xy=True)  # ITRF2020 -> ETRF2000 (geog3D)
-   lon_e, lat_e, h_e, _ = t.transform(lon, lat, h, epoch)                # epoch as decimal year
+   Romanian transformation with `scripts/ppp_to_etrf2000.py` (EUREF 14-parameter
+   Helmert via PROJ; ITRF2020/IGS20, ITRF2014/IGS14, ITRF2008/IGS08):
+   ```bash
+   python scripts/ppp_to_etrf2000.py --selftest
+   python scripts/ppp_to_etrf2000.py --frame ITRF2020 --epoch 2026-11-14 \
+       --in ppp.csv --out etrf2000.csv --lat lat --lon lon --h h   # or --xyz X Y Z, --epoch-col
    ```
-   The shift checked in București at epoch 2026.9 was **≈ 0.60 m
-   (north–south) and ≈ 0.88 m (east–west), ≈ 1.06 m total**, and it grows
-   each year. For IGS20/ITRF2014
-   input, use the matching EPSG ITRF code or the EUREF/EPN coordinate
-   transformation service. Write the source frame and epoch in the metadata.
-3. Then hand ETRS89 (lat, lon, h_ell) to **ro-coordinates-datums** → Stereo 70 + MN75.
+   The epoch is mandatory (decimal year or ISO date). Output: `lat_etrf2000`,
+   `lon_etrf2000`, `h_etrf2000`, the applied shift `dN_m dE_m dh_m`, and a
+   provenance header (frame, EPSG codes, epoch, PROJ pipeline). The shift
+   checked in București at epoch 2026.9 was **≈ 0.60 m (north–south) and
+   ≈ 0.88 m (east–west), ≈ 1.06 m total**, and it grows by ≈ 2.5 cm/year.
+   The result is ETRF2000 at the observation epoch; intraplate motion inside
+   ETRF2000 (mm/yr) is not modelled, so tie cm-critical work to ROMPOS stations.
+3. Then hand ETRS89 (lat, lon, h_ell) to **ro-coordinates-datums** → Stereo 70 + MN75,
+   or do both steps at once: add `--st70 --grid rom_grid3d_25.09.spg` (calls
+   `ro_transform.py` from ro-coordinates-datums, ROMGEO grid; adds `N_X E_Y H_MN75`).
 
 ## Controller vs office transformation
 
@@ -117,7 +122,7 @@ Transformation: ROMGEO grid 25.09 → Stereo 70 (EPSG:3844) + MN75 (EPSG:5781)
 
 ## Execution contract
 
-- **Deliverables:** raw ETRS89 table, QA table (fix, sats, PDOP, precision,
+- **Deliverables:** raw ETRS89 table (for PPP: the `ppp_to_etrf2000.py` output with its header), QA table (fix, sats, PDOP, precision,
   session differences), control residuals, transformation provenance.
 - **Stop** when the frame or epoch of GNSS coordinates is unknown.
 - **References:** [authoritative sources](references/authoritative-sources.md)
