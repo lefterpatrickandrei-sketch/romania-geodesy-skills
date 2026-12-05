@@ -71,6 +71,33 @@ outside the repository, set `ROMGEO_GRID` and run the self-test.
 **Single agent / manual:** copy a folder from `skills/` into your agent's skills
 directory. **Claude apps:** zip one skill folder and upload it as a skill.
 
+## Run the tests locally
+
+The ROMGEO transformation tests need the official grid, which this repository
+does not redistribute. `scripts/fetch_grid.py` downloads it from CNC's own
+repository into the same per-user folder the installers use, checks its SHA-256,
+and `pytest` then finds it without any environment variable.
+
+**Windows (PowerShell)**
+```powershell
+py -m pip install romgeo numba numpy pyproj shapely pyshp pyyaml pytest
+py scripts\fetch_grid.py          # -> %LOCALAPPDATA%\romgeo\rom_grid3d_25.09.spg
+py -m pytest -q -rs
+```
+**Linux / macOS**
+```bash
+python3 -m pip install romgeo numba numpy pyproj shapely pyshp pyyaml pytest
+python3 scripts/fetch_grid.py      # -> ~/.local/share/romgeo/rom_grid3d_25.09.spg
+python3 -m pytest -q -rs
+```
+If you used the installers' virtual environment, run the same commands with its
+Python (`%LOCALAPPDATA%\romgeo\.venv\Scripts\python.exe` or
+`~/.local/share/romgeo/.venv/bin/python`). All tests should pass; a
+`SKIPPED ... ROMGEO grid missing` line means the grid or `romgeo` is not
+installed. A grid in another folder works too: `--dir <folder>`, then set
+`ROMGEO_GRID` to the path it prints. CI sets `ROMGEO_REQUIRE_GRID=1`, which turns
+a missing grid into an error instead of a skip.
+
 ## Design principles
 
 - **Sources over memory.** Every skill has `references/authoritative-sources.md`

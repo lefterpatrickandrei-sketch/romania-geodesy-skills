@@ -4,6 +4,11 @@ All notable changes are documented here. The project uses [Semantic Versioning](
 
 ## [Unreleased]
 ### Added
+- `scripts/fetch_grid.py`: downloads the official ROMGEO grid 25.09 to the per-user
+  folder (Windows `%LOCALAPPDATA%\romgeo`, Linux/macOS `~/.local/share/romgeo`) and
+  checks its SHA-256. Standard library only.
+- `tests/conftest.py`: finds the grid in that folder, so the ROMGEO tests run locally
+  without `ROMGEO_GRID`. `ROMGEO_REQUIRE_GRID=1` turns a missing grid into an error.
 - `ro-gnss-rompos/scripts/ppp_to_etrf2000.py`: PPP/IGS results (ITRF2020/IGS20,
   ITRF2014/IGS14, ITRF2008/IGS08 at the observation epoch) → ETRS89-ROU [ETRF2000],
   CSV in/out (lat/lon/h or X/Y/Z, epoch as decimal year, ISO date or per-row column),
@@ -16,6 +21,8 @@ All notable changes are documented here. The project uses [Semantic Versioning](
   ANCPI UAT limit in EPSG:3844 (optional buffer), data-register rows with licence and checksum.
   Offline tests with synthetic SIRUTA and UAT layers.
 ### Changed
+- CI fetches the grid with `fetch_grid.py` (checksum verified) and fails instead of
+  skipping when the grid is missing.
 - ro-geodata-sources: SIRUTA (2022+) and ANCPI UAT (2020+) editions on data.gov.ro are CC BY 4.0, not OGL-ROU-1.0.
 
 ## [0.1.0] — 2026-12-05
