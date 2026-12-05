@@ -33,7 +33,7 @@ A 4-stage explanation of the repository: [text](docs/explainer/explainer.md) (Si
 | [`ro-coordinates-datums`](skills/ro-coordinates-datums/SKILL.md) | Stereo 70 (EPSG:3844), ETRS89-ROU [ETRF2000], MN75 (EPSG:5781), ROMGEO vs TransDatRO vs 7-parameter, axis order | `ro_transform.py` (ROMGEO wrapper, self-test, axis locator) |
 | [`ro-gnss-rompos`](skills/ro-gnss-rompos/SKILL.md) | ROMPOS NTRIP mountpoints and ports, field QA, PPP/ITRF → ETRF2000 | Reporting template |
 | [`ro-cadastre-ancpi`](skills/ro-cadastre-ancpi/SKILL.md) | .cgxml / .cpxml / .cp, e-Terra, Ord. 600/2023, ODG 1/2020, GDPR-safe QA | `cgxml_inspect.py` (privacy-safe inspector) |
-| [`ro-geodata-sources`](skills/ro-geodata-sources/SKILL.md) | ANCPI/INSPIRE, LAKI LiDAR, APIA LPIS, SIRUTA, Copernicus; licences; service status | Data-register rules |
+| [`ro-geodata-sources`](skills/ro-geodata-sources/SKILL.md) | ANCPI/INSPIRE, LAKI LiDAR, APIA LPIS, SIRUTA, Copernicus; licences; service status | Data-register rules, `uat_lookup.py` (SIRUTA → UAT limit in EPSG:3844) |
 
 They complement generic geospatial skill packs (e.g. GeoAI Skills): those
 provide the GIS methodology, these add the national rules.
@@ -80,19 +80,19 @@ and `pytest` then finds it without any environment variable.
 
 **Windows (PowerShell)**
 ```powershell
-py -m pip install romgeo numba numpy pyproj shapely pyyaml pytest
+py -m pip install romgeo numba numpy pyproj shapely pyshp pyyaml pytest
 py scripts\fetch_grid.py          # -> %LOCALAPPDATA%\romgeo\rom_grid3d_25.09.spg
 py -m pytest -q -rs
 ```
 **Linux / macOS**
 ```bash
-python3 -m pip install romgeo numba numpy pyproj shapely pyyaml pytest
+python3 -m pip install romgeo numba numpy pyproj shapely pyshp pyyaml pytest
 python3 scripts/fetch_grid.py      # -> ~/.local/share/romgeo/rom_grid3d_25.09.spg
 python3 -m pytest -q -rs
 ```
 If you used the installers' virtual environment, run the same commands with its
 Python (`%LOCALAPPDATA%\romgeo\.venv\Scripts\python.exe` or
-`~/.local/share/romgeo/.venv/bin/python`). All 10 tests should pass; a
+`~/.local/share/romgeo/.venv/bin/python`). All tests should pass; a
 `SKIPPED ... ROMGEO grid missing` line means the grid or `romgeo` is not
 installed. A grid in another folder works too: `--dir <folder>`, then set
 `ROMGEO_GRID` to the path it prints. CI sets `ROMGEO_REQUIRE_GRID=1`, which turns

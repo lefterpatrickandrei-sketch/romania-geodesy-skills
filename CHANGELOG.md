@@ -9,9 +9,13 @@ All notable changes are documented here. The project uses [Semantic Versioning](
   checks its SHA-256. Standard library only.
 - `tests/conftest.py`: finds the grid in that folder, so the ROMGEO tests run locally
   without `ROMGEO_GRID`. `ROMGEO_REQUIRE_GRID=1` turns a missing grid into an error.
+- `uat_lookup.py` (ro-geodata-sources): locality name → SIRUTA code → UAT, official
+  ANCPI UAT limit in EPSG:3844 (optional buffer), data-register rows with licence and checksum.
+  Offline tests with synthetic SIRUTA and UAT layers.
 ### Changed
 - CI fetches the grid with `fetch_grid.py` (checksum verified) and fails instead of
   skipping when the grid is missing.
+- ro-geodata-sources: SIRUTA (2022+) and ANCPI UAT (2020+) editions on data.gov.ro are CC BY 4.0, not OGL-ROU-1.0.
 
 ## [0.1.0] — 2026-12-05
 ### Added

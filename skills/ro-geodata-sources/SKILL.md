@@ -4,7 +4,7 @@ description: Where to get Romanian geospatial data and under what licence. Use w
 license: Apache-2.0
 metadata:
   author: Patrick-Andrei Lefter
-  version: "0.1.0"
+  version: "0.2.0"
   last-reviewed: "2026-12-05"
 ---
 
@@ -27,8 +27,8 @@ down**, and have a plan B when ANCPI services are offline.
 
 | Need | Source | CRS / format | Licence / notes |
 |---|---|---|---|
-| UAT limits | ANCPI (INSPIRE AU services; open-data hub); data.gov.ro "Unități administrativ-teritoriale" | ETRS89 (4258) in INSPIRE; check each download | OGL-ROU-1.0, attribution required |
-| SIRUTA codes (UAT/locality IDs) | INS via data.gov.ro (dataset "siruta"); `SIRSUP` = parent code | CSV | OGL-ROU-1.0. Join key for CGXML `Address.SIRSUP` |
+| UAT limits | ANCPI on data.gov.ro, newest edition "Unități administrativ-teritoriale 07.03.2024" (SHP; `natCode` = SIRUTA); INSPIRE AU services; open-data hub | read the `.prj` of each download; INSPIRE serves ETRS89 (4258) | **CC BY 4.0** for 2020+ editions (pre-2020: OGL-ROU-1.0). Attribution required |
+| SIRUTA codes (UAT/locality IDs) | INS on data.gov.ro, newest "SIRUTA S1 2026" (semi-annual); `SIRSUP` = parent code | CSV, `;` | **CC BY 4.0** for 2022+ editions (2013 file: OGL-ROU-1.0). Join key for CGXML `Address.SIRSUP` |
 | Postal codes ↔ SIRUTA | Poșta Română via data.gov.ro | CSV | OGL-ROU-1.0 |
 | Orthophoto (historical) | ANCPI: 1:5000 colour, 50 cm, ±1.5 m (2005); 1:1000 colour, 20 cm, ±0.3 m (2003–2008, cities) | WMS / tiles; 1:1000 metadata EPSG:3844 | Viewing via INSPIRE when the geoportal is up |
 | DTM LAKI II (Bihor, Arad, Hunedoara, Alba, Mureș, Harghita) | ANCPI geoportal MNT download app | **EPSG:3844**, ASCII grid tiles | Open licence (OGL-ROU-1.0 adapted). Cite "Date realizate de ANCPI" + www.geoportal.gov.ro |
@@ -46,8 +46,11 @@ down**, and have a plan B when ANCPI services are offline.
 ## Rules
 
 - **Write down the licence and attribution text** for every dataset in the
-  project's data register *before* using it. For OGL-ROU-1.0 the display
-  message is "Conține informații publice în baza Licenței pentru Guvernare Deschisă v1.0".
+  project's data register *before* using it. Take the licence from the
+  data.gov.ro page of the *edition you downloaded*: it changed between editions.
+  For OGL-ROU-1.0 the display message is "Conține informații publice în baza
+  Licenței pentru Guvernare Deschisă v1.0"; for CC BY 4.0 name the publisher,
+  the dataset and the licence.
 - **Write down the CRS and vertical datum per dataset.** INSPIRE services often
   serve ETRS89 (4258) or ETRS89-LAEA; national products use EPSG:3844 and
   MN75. Reproject display layers freely. Survey-grade data goes through ROMGEO
@@ -63,13 +66,37 @@ down**, and have a plan B when ANCPI services are offline.
 
 ## Workflow: "get base data for UAT X"
 
-1. Resolve the UAT → SIRUTA code (INS list) → official limit polygon.
+1. Resolve the UAT → SIRUTA code (INS list) → official limit polygon with
+   [`scripts/uat_lookup.py`](scripts/uat_lookup.py) (below).
 2. Check what's available for that area: LAKI coverage? Orthophoto year?
    APIA LPIS? Write down the dates.
 3. Download, checksum and register (source, date, licence, CRS, vertical datum, resolution).
 4. Clip to the UAT plus a buffer in EPSG:3844. Check alignment on a few
    well-defined features.
 5. Hand over to processing (GeoAI skills / QGIS MCP).
+
+## Script: `uat_lookup.py`
+
+Needs `pyshp shapely pyproj`. Without local files it finds the newest INS and
+ANCPI editions through the data.gov.ro API and caches them (`--cache`).
+
+```bash
+python scripts/uat_lookup.py siruta "Florești" --judet CJ           # code, type, parent UAT
+python scripts/uat_lookup.py boundary "Florești" --judet CJ --buffer 500 \
+    --out floresti_3844.geojson --register data-register.csv
+python scripts/uat_lookup.py boundary --code <SIRUTA> --siruta-csv siruta.csv \
+    --uat-file unitate_administrativa_uat.zip --offline                # outage / no network
+```
+
+- A village or component locality is climbed to its UAT through `SIRSUP`.
+  Same name in several counties → exit 2 with the candidates. Ask for the
+  county, don't guess.
+- Output is EPSG:3844 GeoJSON. A layer in another CRS is reprojected with PROJ
+  (metre level, fine for clipping, not for survey work).
+- Each run appends one register row per input file (source URL, edition,
+  retrieval time, licence, attribution, CRS, SHA-256). Same file twice → no new row.
+- Use SIRUTA and UAT editions from the same period. A UAT created after the
+  UAT layer's date has no polygon (exit 2).
 
 ## Execution contract
 
