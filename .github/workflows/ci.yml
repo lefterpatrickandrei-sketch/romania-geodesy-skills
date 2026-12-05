@@ -13,7 +13,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install
-        run: pip install romgeo numba numpy pyproj shapely pyyaml pytest
+        run: pip install romgeo numba numpy pyproj shapely pyshp pyyaml pytest
       - name: Fetch official ROMGEO grid (not redistributed)
         run: |
           mkdir -p "$RUNNER_TEMP/romgeo"
