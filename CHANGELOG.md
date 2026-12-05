@@ -4,6 +4,8 @@ All notable changes are documented here. The project uses [Semantic Versioning](
 
 ## [Unreleased]
 ### Added
+- First recorded run of the 10 behaviour evals (`evals/results/2026-12-05.md`).
+- Eval 1 now uses a point not in the cheat sheet; skill selection check (`evals/trigger-check.md`).
 - `uat_lookup.py` (ro-geodata-sources): locality name → SIRUTA code → UAT, official
   ANCPI UAT limit in EPSG:3844 (optional buffer), data-register rows with licence and checksum.
   Offline tests with synthetic SIRUTA and UAT layers.
