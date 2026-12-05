@@ -10,6 +10,11 @@ All notable changes are documented here. The project uses [Semantic Versioning](
   shift columns, provenance header, `--selftest`, and `--st70` chaining into `ro_transform.py`.
 - Tests: regression fixture, independent 14-parameter Helmert check (EUREF TN-1),
   CSV forms, epoch validation, ROMGEO end-to-end (with grid).
+- `uat_lookup.py` (ro-geodata-sources): locality name → SIRUTA code → UAT, official
+  ANCPI UAT limit in EPSG:3844 (optional buffer), data-register rows with licence and checksum.
+  Offline tests with synthetic SIRUTA and UAT layers.
+### Changed
+- ro-geodata-sources: SIRUTA (2022+) and ANCPI UAT (2020+) editions on data.gov.ro are CC BY 4.0, not OGL-ROU-1.0.
 
 ## [0.1.0] — 2026-12-05
 ### Added
