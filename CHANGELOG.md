@@ -5,6 +5,7 @@ All notable changes are documented here. The project uses [Semantic Versioning](
 ## [Unreleased]
 ### Added
 - First recorded run of the 10 behaviour evals (`evals/results/2026-12-05.md`).
+- Eval 1 now uses a point not in the cheat sheet; skill selection check (`evals/trigger-check.md`).
 
 ## [0.1.0] — 2026-12-05
 ### Added
