@@ -18,8 +18,9 @@ Contributions from surveyors, GIS engineers and researchers are welcome.
 ## Workflow
 
 1. Open an issue that describes the problem or the missing rule.
-2. Branch, change, and run `pytest -q` (the grid is downloaded automatically by
-   `install.sh --venv`, or set `ROMGEO_GRID`).
+2. Branch, change, and run `pytest -q -rs`. Get the ROMGEO grid once with
+   `python scripts/fetch_grid.py` (Windows: `py scripts\fetch_grid.py`); the
+   tests find it in the default folder. See "Run the tests locally" in the README.
 3. Update `CHANGELOG.md` and the `last-reviewed` date in the touched `SKILL.md`.
 4. Open a pull request. Describe how you verified the change.
 

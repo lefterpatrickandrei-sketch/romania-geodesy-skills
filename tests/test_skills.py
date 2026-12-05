@@ -1,6 +1,7 @@
 """Repository tests: skill format, transformation regression, privacy-safe CGXML inspection.
 
-Transformation tests need `romgeo` and a ROMGEO grid (env ROMGEO_GRID); they skip otherwise.
+Transformation tests need `romgeo` and the ROMGEO grid. Get the grid with
+`python scripts/fetch_grid.py` (tests/conftest.py finds it) or set ROMGEO_GRID; they skip otherwise.
 """
 import importlib.util
 import json
@@ -48,7 +49,7 @@ def test_no_personal_or_grid_files():
 GRID = os.environ.get("ROMGEO_GRID")
 needs_grid = pytest.mark.skipif(
     not (GRID and Path(GRID).exists() and importlib.util.find_spec("romgeo")),
-    reason="romgeo or ROMGEO_GRID not available",
+    reason="romgeo or the ROMGEO grid missing: pip install romgeo; python scripts/fetch_grid.py",
 )
 
 
