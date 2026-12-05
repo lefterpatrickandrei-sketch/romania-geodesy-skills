@@ -18,3 +18,5 @@ Checked 2026-12-05. Service URLs are *volatile*, especially after the July 2026 
 | ANAR INSPIRE services and reuse restriction | INSPIRE records {233FE26F-…}, {8A45C46B-…} |
 | SIRUTA on data.gov.ro, OGL-ROU-1.0 postal codes | https://github.com/andreifurrnica/localitati-romania (points to data.gov.ro/dataset/siruta) · https://datahub.io/logistics/postal-codes-ro |
 | UAT limits on data.gov.ro (OGL-ROU-1.0) | https://data.gov.ro/dataset/unitati-administrativ-teritoriale |
+| SIRUTA S1 2026 (INS, CC BY 4.0, semi-annual), column meanings, TIP codes, control digit | https://data.gov.ro/dataset/siruta_s1-2026 (CSV + Metodologie.doc) · CKAN API `package_search?q=siruta` |
+| UAT limits 07.03.2024 (ANCPI, CC BY 4.0, SHP: Unitate_administrativa_UAT, `natCode` = SIRUTA) | https://data.gov.ro/dataset/unitati-administrativ-teritoriale-07-03-2024 · field list DescriereClaseObiecteCampuriSHP.xls |
