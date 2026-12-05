@@ -12,6 +12,10 @@ Examples
   python ro_transform.py --grid G.spg --locate 694481.879 489418.794      # which axis order?
   add --compare-proj to also report the PROJ 7-parameter (EPSG:15994) deviation
 
+Input must be ETRS89 [ETRF2000]. PPP/IGS results (ITRF at the observation epoch, ~1 m off in
+2026) go first through ../../ro-gnss-rompos/scripts/ppp_to_etrf2000.py, which can also call
+this script directly with --st70 --grid.
+
 Column conventions in the output: N_X (northing, Romanian "X"), E_Y (easting, "Y"),
 H_MN75 (normal height, Black Sea 1975), lat/lon in degrees ETRS89, h_ell ellipsoidal.
 """
