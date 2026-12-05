@@ -86,8 +86,11 @@ with `cgxml_inspect.py --grid <ROMGEO grid>` and the UAT (`Address.SIRSUP`).
    - Computed area vs `MEASUREDAREA`. MEASUREDAREA is rounded to m², so the
      default tolerance is 1 m².
    - Sum of `Parcel.MEASUREDAREA` equals `Land.MEASUREDAREA`.
-   - Measured vs legal area difference in %. Report it, but don't decide
-     acceptability without the article.
+   - Measured vs legal area difference in %. Report it, and name the
+     procedure it triggers from the verified table in
+     [references/regulations.md](references/regulations.md) (e.g. Reg.
+     600/2023 art. 73/98/99: +15 % intravilan, +5 % extravilan). These are
+     procedural thresholds, not survey accept/reject tolerances.
 4. Topology against neighbours: no overlaps or gaps against e-Terra
    `TERENURI_ACTIVE`. Shared boundaries snap to **shared vertices**.
 5. Buildings lie inside their land. Building numbering is C1, C2… per land,
