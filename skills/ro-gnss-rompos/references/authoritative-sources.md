@@ -12,4 +12,5 @@ Checked 2026-12-05. Items marked *volatile* change without notice.
 | Height accuracy ±5–7 cm using ROMPOS stations | FIG Working Week 2023, Păunescu, Mihalcea et al. (paper 12070) |
 | ETRS89-ROU [ETRF2000] realization | https://epsg.io/11112 |
 | ITRF2020 → ETRF2000 (EPSG:9989 → 7931 in PROJ), shift ≈ 1.06 m in București at 2026.9 | PROJ 9.8.1 run, 2026-12-05 |
+| 14-parameter ITRFxx → ETRF2000 values used by `ppp_to_etrf2000.py` and its independent test | EUREF Technical Note 1 (Altamimi), as carried in EPSG; online check: https://epncb.oma.be/_productsservices/coord_trans/ |
 | Controller Romanian grids (Emlid) | https://docs.emlid.com/reachrs2/reachview-3/countries/romania |
