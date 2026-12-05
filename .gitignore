@@ -1,0 +1,9 @@
+# never commit grids, real cadastral exchange files or environments
+*.spg
+*.cgxml
+!skills/ro-cadastre-ancpi/tests/fixtures/synthetic_*.cgxml
+*.cpxml
+*.cp
+__pycache__/
+.pytest_cache/
+.venv/

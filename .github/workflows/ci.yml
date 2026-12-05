@@ -1,0 +1,24 @@
+name: ci
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 5 * * 1"   # weekly: catches upstream ROMGEO/romgeo changes
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install romgeo numba numpy pyproj shapely pyyaml pytest
+      - name: Fetch official ROMGEO grid (not redistributed)
+        run: |
+          mkdir -p "$RUNNER_TEMP/romgeo"
+          curl -fsSL -o "$RUNNER_TEMP/romgeo/rom_grid3d_25.09.spg" \
+            https://github.com/cartografie-ro/romgeo-grid/raw/main/grids/25.09/rom_grid3d_25.09.spg
+          echo "ROMGEO_GRID=$RUNNER_TEMP/romgeo/rom_grid3d_25.09.spg" >> "$GITHUB_ENV"
+      - name: Test
+        run: pytest -q

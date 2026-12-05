@@ -1,0 +1,9 @@
+Romania Geodesy Skills
+Copyright 2026 Patrick-Andrei Lefter
+
+This product includes software developed by the project contributors and is
+licensed under the Apache License, Version 2.0.
+
+It interoperates with, but does not include:
+- ROMGEO (romgeo Python package, CC BY-SA 4.0) by Centrul National de Cartografie
+- ROMGEO transformation grids (CC BY-ND 4.0) by Centrul National de Cartografie

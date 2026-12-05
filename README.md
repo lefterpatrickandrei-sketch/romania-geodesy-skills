@@ -1,0 +1,97 @@
+# Romania Geodesy Skills
+
+[![ci](https://github.com/lefterpatrickandrei-sketch/romania-geodesy-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/lefterpatrickandrei-sketch/romania-geodesy-skills/actions/workflows/ci.yml)
+![license](https://img.shields.io/badge/license-Apache--2.0-blue)
+![skills](https://img.shields.io/badge/agent%20skills-5-green)
+
+**Agent Skills that make AI coding agents do geodesy in Romania correctly:**
+Stereo 70, ETRS89, Black Sea 1975 heights, the official ROMGEO transformation,
+ROMPOS GNSS, ANCPI cadastre files and Romanian open data.
+
+They work with any agent that reads the open [Agent Skills](https://agentskills.io)
+format (`SKILL.md`): Claude Code, Claude apps, Codex, Gemini/Antigravity,
+GitHub Copilot and others.
+
+> Generic GIS skills know that CRS matters. These skills know that in Romania
+> the default PROJ/QGIS transformation to Stereo 70 is **0.1–0.8 m off** the
+> official grid, that GNSS heights are **32–43 m** above Black Sea 1975 heights,
+> and that a CGXML file can store **X as Easting**.
+
+## Skills
+
+| Skill | Scope | Ships with |
+|---|---|---|
+| [`ro-geo-orchestrator`](skills/ro-geo-orchestrator/SKILL.md) | Plans multi-stage Romanian jobs, routes stages, enforces 10 national invariants | Pipeline template |
+| [`ro-coordinates-datums`](skills/ro-coordinates-datums/SKILL.md) | Stereo 70 (EPSG:3844), ETRS89-ROU [ETRF2000], MN75 (EPSG:5781), ROMGEO vs TransDatRO vs 7-parameter, axis order | `ro_transform.py` (ROMGEO wrapper, self-test, axis locator) |
+| [`ro-gnss-rompos`](skills/ro-gnss-rompos/SKILL.md) | ROMPOS NTRIP mountpoints and ports, field QA, PPP/ITRF → ETRF2000 | Reporting template |
+| [`ro-cadastre-ancpi`](skills/ro-cadastre-ancpi/SKILL.md) | .cgxml / .cpxml / .cp, e-Terra, Ord. 600/2023, ODG 1/2020, GDPR-safe QA | `cgxml_inspect.py` (privacy-safe inspector) |
+| [`ro-geodata-sources`](skills/ro-geodata-sources/SKILL.md) | ANCPI/INSPIRE, LAKI LiDAR, APIA LPIS, SIRUTA, Copernicus; licences; service status | Data-register rules |
+
+They complement generic geospatial skill packs (e.g. GeoAI Skills): those
+provide the GIS methodology, these add the national rules.
+
+## Verified numbers (ROMGEO grid 25.09)
+
+| Check | Result |
+|---|---|
+| ETRS89 → Stereo 70 → ETRS89 roundtrip | ≤ 0.13 mm |
+| PROJ default (EPSG:15994) vs ROMGEO, 7 places | 0.09 – 0.79 m horizontal |
+| Height anomaly ζ = h − H_MN75 across Romania | 32.4 m (Iași) – 43.1 m (Timișoara) |
+| ITRF2020 → ETRF2000, București, epoch 2026.9 | ≈ 1.06 m |
+| CGXML inspector on a real export: computed vs declared area | 4905.57 m² vs 4906 m² |
+
+The tests in [`tests/`](tests) and the behaviour checks in [`evals/`](evals/test-prompts.md) reproduce them.
+
+## Install
+
+**Windows**
+```powershell
+git clone https://github.com/lefterpatrickandrei-sketch/romania-geodesy-skills
+cd romania-geodesy-skills
+powershell -ExecutionPolicy Bypass -File .\install.ps1 -CreateVenv
+```
+**Linux / macOS**
+```bash
+git clone https://github.com/lefterpatrickandrei-sketch/romania-geodesy-skills && cd romania-geodesy-skills
+./install.sh --venv
+```
+The installers link (not copy) each skill into the agents' skill folders
+(`~/.claude/skills`, `~/.agents/skills`, `~/.codex/skills`,
+`~/.gemini/antigravity/skills`). They download the official ROMGEO grid
+outside the repository, set `ROMGEO_GRID` and run the self-test.
+
+**Single agent / manual:** copy a folder from `skills/` into your agent's skills
+directory. **Claude apps:** zip one skill folder and upload it as a skill.
+
+## Design principles
+
+- **Sources over memory.** Every skill has `references/authoritative-sources.md`
+  with check dates. Facts that change are marked *volatile*.
+- **Numbers are measured, not asserted.** Accuracy claims come from runs that
+  you can repeat (`--selftest`, `tests/`).
+- **Privacy by default.** No real cadastral exchange files in the repo. The
+  inspector never prints names or personal ID numbers (CNP).
+- **The licensed professional decides.** Skills prepare, check and flag. They
+  never "accept" a cadastral documentation.
+
+## Status & maintenance
+
+Version 0.1.0 (2026-12-05). Re-checked items: EPSG registry, rompos.ro, the
+`cartografie-ro` GitHub repositories, ANCPI regulations, and the status of
+ANCPI's online services after the July 2026 cyber attack.
+See [CHANGELOG](CHANGELOG.md).
+
+## Licence
+
+Apache-2.0 (see [LICENSE](LICENSE), [NOTICE](NOTICE)). This repository does not
+redistribute ROMGEO code or grids. See [THIRD_PARTY.md](THIRD_PARTY.md).
+Not affiliated with ANCPI, CNC or ROMPOS.
+
+## Author
+
+**Patrick-Andrei Lefter**: geodetic engineer, Romania. GNSS/ROMPOS, cadastre, photogrammetry, LiDAR, Python/PyQGIS, Google Earth Engine.
+GitHub: [@lefterpatrickandrei-sketch](https://github.com/lefterpatrickandrei-sketch)
+
+## Citation
+
+See [CITATION.cff](CITATION.cff).

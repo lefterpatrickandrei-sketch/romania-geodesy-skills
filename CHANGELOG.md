@@ -1,0 +1,12 @@
+# Changelog
+
+All notable changes are documented here. The project uses [Semantic Versioning](https://semver.org/).
+
+## [0.1.0] — 2026-12-05
+### Added
+- Skills: `ro-geo-orchestrator`, `ro-coordinates-datums`, `ro-gnss-rompos`,
+  `ro-cadastre-ancpi`, `ro-geodata-sources`.
+- `ro_transform.py`: ROMGEO wrapper with regression fixture (grid 25.09),
+  roundtrip self-test, axis-order locator, PROJ 7-parameter comparison.
+- `cgxml_inspect.py`: privacy-safe CGXML/.cp inspector with area and validity checks.
+- Tests, CI workflow, installers for Windows and Linux/macOS, behaviour evals.

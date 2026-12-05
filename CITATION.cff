@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use these skills in research or production, please cite them."
+title: "Romania Geodesy Skills: Agent Skills for Romanian geodesy, GNSS and cadastre"
+version: 0.1.0
+date-released: 2026-12-05
+license: Apache-2.0
+authors:
+  - given-names: Patrick-Andrei
+    family-names: Lefter
+    affiliation: StratumRO
+repository-code: "https://github.com/lefterpatrickandrei-sketch/romania-geodesy-skills"
+keywords:
+  - geodesy
+  - Romania
+  - Stereo 70
+  - ETRS89
+  - ROMGEO
+  - ROMPOS
+  - cadastre
+  - agent skills
+  - GIS
+abstract: >-
+  Agent Skills that teach AI coding agents Romanian geodetic reference systems
+  (Stereo 70, ETRS89-ROU, Black Sea 1975 heights), the official ROMGEO
+  transformation, ROMPOS GNSS practice, ANCPI cadastral exchange files and
+  Romanian open geodata, with runnable verification scripts.
