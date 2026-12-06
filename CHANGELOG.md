@@ -25,6 +25,13 @@ All notable changes are documented here. The project uses [Semantic Versioning](
   skipping when the grid is missing.
 - ro-geodata-sources: SIRUTA (2022+) and ANCPI UAT (2020+) editions on data.gov.ro are CC BY 4.0, not OGL-ROU-1.0.
 
+### Fixed
+- `uat_lookup.py`: the ANCPI UAT layer is no longer shifted ~4.7 m. Its `.prj` labels
+  the datum Pulkovo 1942 instead of 1942(58), so PROJ applied a datum shift to data that
+  are already Stereo 70. Stereo 70 is now recognised by its projection parameters and
+  Krasovsky ellipsoid. Found while running the skills on a real case study (Lehliu-Gară,
+  jud. Călărași) with the real data.gov.ro files (SIRUTA S1 2026, UAT 07.03.2024).
+
 ## [0.1.0] — 2026-12-05
 ### Added
 - Skills: `ro-geo-orchestrator`, `ro-coordinates-datums`, `ro-gnss-rompos`,

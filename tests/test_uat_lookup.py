@@ -202,3 +202,31 @@ def test_pick_newest_resources():
     pkg, res = m.pick_resource(pkgs, "uat")
     assert res["url"].endswith("unitate_administrativa_uat.zip")
     assert "ANCPI" in m.source_meta(pkg, res)["attribution"]
+
+
+# ANCPI's own .prj (Unitate_administrativa_UAT, edition 07.03.2024): Stereo 70 parameters, datum label Pulkovo 1942
+ANCPI_PRJ = ('PROJCS["Romania_double_stereo",GEOGCS["GCS_Pulkovo_1942",DATUM["D_Pulkovo_1942",'
+             'SPHEROID["Krasovsky_1940",6378245.0,298.3]],PRIMEM["Greenwich",0.0],UNIT["Degree",0.0174532925199433]],'
+             'PROJECTION["Double_Stereographic"],PARAMETER["False_Easting",500000.0],PARAMETER["False_Northing",500000.0],'
+             'PARAMETER["Central_Meridian",25.0],PARAMETER["Scale_Factor",0.99975],PARAMETER["Latitude_Of_Origin",46.0],'
+             'UNIT["Meter",1.0]]')
+
+
+def test_ancpi_prj_is_stereo70_and_not_shifted(tmp_path, siruta_csv, capsys):
+    """Found on the Lehliu-Gară case study: PROJ read the ANCPI label literally and moved the UAT by ~4.7 m."""
+    pytest.importorskip("shapely")
+    shp = write_uat_layer(tmp_path / "uat", 3844)
+    Path(str(shp)[:-4] + ".prj").write_text(ANCPI_PRJ)
+    rc, rep = run(["boundary", "Ştiubei", "--judet", "CJ", "--siruta-csv", str(siruta_csv), "--uat-file", str(shp),
+                   "--offline"], capsys)
+    assert rc == 0 and rep["reprojected"] is False
+    x0, y0, x1, y1 = rep["bbox_3844"]
+    assert abs(x0 - 499000) < 0.01 and abs(y1 - 501000) < 0.01   # coordinates untouched
+
+
+def test_stereo70_by_parameters_rejects_other_projections():
+    from pyproj import CRS
+    assert m.is_stereo70_by_parameters(CRS.from_wkt(ANCPI_PRJ))
+    assert m.is_stereo70_by_parameters(CRS.from_epsg(3844))
+    for other in (4258, 3035, 32635, 3395):       # geographic, LAEA, UTM 35N, Mercator
+        assert not m.is_stereo70_by_parameters(CRS.from_epsg(other))
