@@ -240,6 +240,28 @@ def field(attrs, name):
     return None
 
 
+def is_stereo70_by_parameters(crs) -> bool:
+    """True when a .prj carries the Stereo 70 projection on the Krasovsky ellipsoid, whatever its datum label.
+
+    ANCPI's Unitate_administrativa_UAT.prj (edition 07.03.2024) is named "Romania_double_stereo" and labels
+    the datum GCS_Pulkovo_1942, not Pulkovo 1942(58). The coordinates are Stereo 70 all the same. Taken
+    at face value, PROJ applies the Pulkovo 1942 -> 1942(58) datum shift and moves the polygon by about
+    4.7 m (measured at Lehliu-Gară: dE -3.80 m, dN -2.77 m). Same projection + same ellipsoid = Stereo 70.
+    """
+    if not crs.is_projected:
+        return False
+    ell = crs.ellipsoid
+    if ell is None or abs(ell.semi_major_metre - 6378245.0) > 0.01 or abs(ell.inverse_flattening - 298.3) > 1e-6:
+        return False
+    conv = crs.coordinate_operation
+    if conv is None or "stereographic" not in conv.method_name.lower() or "polar" in conv.method_name.lower():
+        return False
+    want = {"latitude of natural origin": 46.0, "longitude of natural origin": 25.0,
+            "scale factor at natural origin": 0.99975, "false easting": 500000.0, "false northing": 500000.0}
+    got = {p.name.lower(): p.value for p in conv.params}
+    return all(k in got and abs(got[k] - v) < 1e-9 * max(1.0, abs(v)) for k, v in want.items())
+
+
 def uat_polygon(records, crs, siruta: int):
     import numpy as np
     import shapely
@@ -253,7 +275,8 @@ def uat_polygon(records, crs, siruta: int):
     geom = unary_union(geoms)
     target = CRS.from_epsg(TARGET_EPSG)
     # ESRI-style .prj files rarely compare equal to the EPSG definition; identify them instead
-    transformed = not (crs.to_epsg(min_confidence=70) == TARGET_EPSG or crs.equals(target, ignore_axis_order=True))
+    transformed = not (crs.to_epsg(min_confidence=70) == TARGET_EPSG or crs.equals(target, ignore_axis_order=True)
+                       or is_stereo70_by_parameters(crs))
     if transformed:
         tr = Transformer.from_crs(crs, target, always_xy=True)
         geom = shapely.transform(geom, lambda c: np.column_stack(tr.transform(c[:, 0], c[:, 1])))
@@ -442,7 +465,7 @@ def main(argv=None):
                 report["out"] = args.out
                 report["clip_hint"] = (f"gdalwarp -cutline {args.out} -crop_to_cutline -t_srs EPSG:3844 in.tif out.tif"
                                        f"  |  ogr2ogr -clipsrc {args.out} -t_srs EPSG:3844 out.gpkg in.gpkg")
-            note = "reprojected with PROJ (metre level)" if transformed else "native EPSG:3844, no transformation"
+            note = "reprojected with PROJ (metre level)" if transformed else "native EPSG:3844 (Stereo 70 by projection parameters), no transformation"
             reg_rows.append({**u_meta, "file": str(u_path), "retrieved_utc": today,
                              "crs": f"{crs_label(crs)} -> EPSG:{TARGET_EPSG}" if transformed else f"EPSG:{TARGET_EPSG}",
                              "vertical_datum": "n/a (2D)", "accuracy": "cartographic; not a cadastral survey",

@@ -93,6 +93,11 @@ python scripts/uat_lookup.py boundary --code <SIRUTA> --siruta-csv siruta.csv \
   county, don't guess.
 - Output is EPSG:3844 GeoJSON. A layer in another CRS is reprojected with PROJ
   (metre level, fine for clipping, not for survey work).
+- ANCPI's own `.prj` says `Romania_double_stereo` on `GCS_Pulkovo_1942`. The data
+  are Stereo 70. The script recognises Stereo 70 by its projection parameters and
+  leaves the coordinates as they are. Read literally, PROJ would shift them ~4.7 m.
+  Do the same check by hand with any other tool (QGIS, ogr2ogr): assign EPSG:3844,
+  don't reproject.
 - Each run appends one register row per input file (source URL, edition,
   retrieval time, licence, attribution, CRS, SHA-256). Same file twice → no new row.
 - Use SIRUTA and UAT editions from the same period. A UAT created after the
