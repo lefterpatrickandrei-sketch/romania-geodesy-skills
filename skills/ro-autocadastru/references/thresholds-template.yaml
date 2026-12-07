@@ -1,0 +1,29 @@
+# Thresholds for one project (copy into the project, not into code).
+# Every entry: value, origin (rule | learned | computed | assumed), source.
+# "assumed" entries are listed in every report. Values left null are undecided:
+# the step that needs them must stop and ask.
+
+crs_epsg: {value: 3844, origin: rule, source: "deliverable CRS (ODG 1/2020 art. 21: Stereo 1970)"}
+
+merge:
+  same_book_duplicate_m: {value: null, origin: null, source: null}
+  same_detail_other_book_m: {value: null, origin: null, source: null}
+  remeasured_old_point_beyond_radius: {value: null, origin: null, source: null}  # drop-with-flag | keep-with-flag
+  groups_of_3_plus: {value: flag, origin: assumed, source: "safe default"}
+  families: {value: null, origin: null, source: null}  # e.g. fence: [fence, fence_end, limit_no_fence, property_corner]
+
+buildings:
+  ortho_side_inward_offset_m: {value: null, origin: null, source: null}
+  party_wall_offset_m: {value: 0.0, origin: rule, source: "one shared line"}
+  min_area_m2: {value: null, origin: computed, source: "per-zone distribution"}
+
+parcels:
+  max_oblique_deg_vs_block_frame: {value: null, origin: null, source: null}
+  min_lot_area_m2: {value: null, origin: computed, source: "per-zone distribution, not another zone"}
+
+fronts:
+  require_physical_limit: {value: true, origin: rule, source: "front on wall/fence, never sidewalk"}
+
+gates:
+  fence_points_within_m: {value: 0.10, origin: assumed, source: "set by the project"}
+  hidden_points_within_m: {value: 0.50, origin: assumed, source: "set by the project"}
