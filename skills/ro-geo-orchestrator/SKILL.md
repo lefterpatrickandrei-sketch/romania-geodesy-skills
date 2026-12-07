@@ -1,11 +1,11 @@
 ---
 name: ro-geo-orchestrator
-description: Entry point for multi-step geodesy/GIS work in Romania. Use when a Romanian task spans several stages, e.g. GNSS survey → Stereo 70 → cadastral parcels → DXF/CGXML deliverable, orthophoto/LiDAR → features → cadastre QA, or "build the base map for UAT X", or when it's unclear which RO skill applies. Plans the pipeline, enforces Romanian invariants (Stereo 70 + MN75, ROMGEO, axis order, GDPR, current regulation, ANCPI service status) and routes each stage to ro-coordinates-datums, ro-cadastre-ancpi, ro-gnss-rompos, ro-geodata-sources, generic GeoAI skills, or QGIS MCP for execution.
+description: Entry point for multi-step geodesy/GIS work in Romania. Use when a Romanian task spans several stages, e.g. GNSS survey → Stereo 70 → cadastral parcels → DXF/CGXML deliverable, orthophoto/LiDAR → features → cadastre QA, or "build the base map for UAT X", or when it's unclear which RO skill applies. Plans the pipeline, enforces Romanian invariants (Stereo 70 + MN75, ROMGEO, axis order, GDPR, current regulation, ANCPI service status) and routes each stage to ro-coordinates-datums, ro-cadastre-ancpi, ro-autocadastru, ro-gnss-rompos, ro-geodata-sources, generic GeoAI skills, or QGIS MCP for execution.
 license: Apache-2.0
 metadata:
   author: Patrick-Andrei Lefter
   version: "0.1.0"
-  last-reviewed: "2026-12-05"
+  last-reviewed: "2026-12-07"
 ---
 
 # Romanian Geo Orchestrator
@@ -21,6 +21,7 @@ The geodesist decides and signs. Agents prepare, check and flag.
 | CRS, datum, heights, transformations, axis order | `ro-coordinates-datums` | Always first when coordinates cross systems |
 | GNSS/RTK/ROMPOS, PPP, RINEX, field QA | `ro-gnss-rompos` | Produces ETRS89 for the step above |
 | Cadastre files (.cgxml/.cpxml/.cp), e-Terra, reception rules, owner data | `ro-cadastre-ancpi` | |
+| Drawing parcels, buildings and roads from orthophoto + coded topo (autocadastrare) | `ro-autocadastru` | Three drafts, gates, no-harm rule; stops at undecided project rules |
 | Which data exists, licence, service status | `ro-geodata-sources` | |
 | Generic processing: rasters, LiDAR, DEM, segmentation, statistics, cartography | GeoAI skills (`geoai:*`: point-cloud-lidar, terrain-hydrology, remote-sensing-analysis, geo-deep-learning, cartography-geoviz, postgis-spatial-sql, swe-devops-standards…) | Apply the RO invariants below on top |
 | Doing it inside QGIS | QGIS MCP (`qgis` server, 125 tools, one QGIS session at a time) | Project CRS EPSG:3844 |
@@ -76,6 +77,7 @@ isn't a stage. Filled-in examples: [references/worked-pipelines.md](references/w
 | "Check this .cgxml before I upload" | cadastre (+ coordinates for axis order) |
 | "DTM for this commune" | geodata-sources (LAKI coverage) → geoai:terrain-hydrology / point-cloud-lidar, heights in MN75 |
 | "Vectorize parcels/buildings from orthophoto" | geodata-sources → geoai:geo-deep-learning + ml-experiment-standards (spatial split) → cadastre QA |
+| "Fă autocadastrare pe zona X din orto + topo" | geodata-sources → coordinates (CRS check) → ro-autocadastru (D1, D2, D3, gates) → cadastre QA |
 
 ## Execution contract
 

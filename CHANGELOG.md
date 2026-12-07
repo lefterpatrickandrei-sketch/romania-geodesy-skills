@@ -4,6 +4,10 @@ All notable changes are documented here. The project uses [Semantic Versioning](
 
 ## [Unreleased]
 ### Added
+- `ro-autocadastru`: the road for a cadastral draft from orthophoto + coded topo
+  (three drafts with source guards, evidence hierarchy, code roles loaded from the
+  project, drawing patterns, gates G0–G4 with the no-harm table, stop-and-ask list,
+  threshold template with origins, dashboard contents). Text only; scripts follow.
 - `scripts/fetch_grid.py`: downloads the official ROMGEO grid 25.09 to the per-user
   folder (Windows `%LOCALAPPDATA%\romgeo`, Linux/macOS `~/.local/share/romgeo`) and
   checks its SHA-256. Standard library only.
@@ -21,6 +25,7 @@ All notable changes are documented here. The project uses [Semantic Versioning](
   ANCPI UAT limit in EPSG:3844 (optional buffer), data-register rows with licence and checksum.
   Offline tests with synthetic SIRUTA and UAT layers.
 ### Changed
+- `ro-geo-orchestrator` routes autocadastrare requests to `ro-autocadastru`.
 - CI fetches the grid with `fetch_grid.py` (checksum verified) and fails instead of
   skipping when the grid is missing.
 - ro-geodata-sources: SIRUTA (2022+) and ANCPI UAT (2020+) editions on data.gov.ro are CC BY 4.0, not OGL-ROU-1.0.

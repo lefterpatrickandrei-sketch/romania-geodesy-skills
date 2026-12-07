@@ -2,7 +2,7 @@
 
 [![ci](https://github.com/lefterpatrickandrei-sketch/romania-geodesy-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/lefterpatrickandrei-sketch/romania-geodesy-skills/actions/workflows/ci.yml)
 ![license](https://img.shields.io/badge/license-Apache--2.0-blue)
-![skills](https://img.shields.io/badge/agent%20skills-5-green)
+![skills](https://img.shields.io/badge/agent%20skills-6-green)
 
 **Agent Skills that make AI coding agents do geodesy in Romania correctly:**
 Stereo 70, ETRS89, Black Sea 1975 heights, the official ROMGEO transformation,
@@ -34,6 +34,7 @@ A 4-stage explanation of the repository: [text](docs/explainer/explainer.md) (Si
 | [`ro-gnss-rompos`](skills/ro-gnss-rompos/SKILL.md) | ROMPOS NTRIP mountpoints and ports, field QA, PPP/ITRF → ETRF2000 | `ppp_to_etrf2000.py` (ITRF/IGS at epoch → ETRF2000, optional chain to Stereo 70), reporting template |
 | [`ro-cadastre-ancpi`](skills/ro-cadastre-ancpi/SKILL.md) | .cgxml / .cpxml / .cp, e-Terra, Ord. 600/2023, ODG 1/2020, GDPR-safe QA | `cgxml_inspect.py` (privacy-safe inspector) |
 | [`ro-geodata-sources`](skills/ro-geodata-sources/SKILL.md) | ANCPI/INSPIRE, LAKI LiDAR, APIA LPIS, SIRUTA, Copernicus; licences; service status | Data-register rules, `uat_lookup.py` (SIRUTA → UAT limit in EPSG:3844) |
+| [`ro-autocadastru`](skills/ro-autocadastru/SKILL.md) | Cadastral draft (PARCELE, CLADIRI, DRUMURI) from orthophoto + coded topo: three drafts (ortho, topo, combined), evidence hierarchy, gates G0–G4, no-harm rule, stop-and-ask | Gate criteria, threshold template with origins |
 
 They complement generic geospatial skill packs (e.g. GeoAI Skills): those
 provide the GIS methodology, these add the national rules.
