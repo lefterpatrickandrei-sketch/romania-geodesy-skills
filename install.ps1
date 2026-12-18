@@ -57,7 +57,7 @@ if ($CreateVenv) {
   $Python = "$venv\Scripts\python.exe"
 }
 if ($Python) {
-  $pkgs = @("romgeo", "numba", "numpy", "pyproj", "shapely", "pyyaml", "pytest")
+  $pkgs = @("romgeo", "numba", "numpy", "pyproj", "shapely", "pyshp", "pyyaml", "pytest")
   if ($uv) { & uv pip install --python $Python @pkgs } else { & $Python -m pip install --upgrade @pkgs }
   $env:ROMGEO_GRID = $grid
   & $Python (Join-Path $repo "skills\ro-coordinates-datums\scripts\ro_transform.py") --selftest

@@ -31,7 +31,7 @@ if [ "$SKIP_GRID" = 0 ]; then
 fi
 if [ "$VENV" = 1 ]; then
   python3 -m venv "$DATA/.venv"
-  "$DATA/.venv/bin/pip" install -q romgeo numba numpy pyproj shapely pyyaml pytest
+  "$DATA/.venv/bin/pip" install -q romgeo numba numpy pyproj shapely pyshp pyyaml pytest
   ROMGEO_GRID="$GRID" "$DATA/.venv/bin/python" "$REPO/skills/ro-coordinates-datums/scripts/ro_transform.py" --selftest
   echo "Python for the skill scripts: $DATA/.venv/bin/python"
 fi
